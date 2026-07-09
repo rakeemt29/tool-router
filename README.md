@@ -20,10 +20,10 @@ demo against the real Anthropic API with genuine forced tool-choice calls.
 
 ## 🎯 What This Proves
 
-At a previous job, a routing layer picked a downstream tool from a hardcoded
-`ROUTE_CANDIDATES` list. Every time the tool hub it pointed at changed — a
-tool renamed, removed, or added — the list silently drifted out of sync and
-calls to a stale name failed in production.
+I've seen a routing layer pick a downstream tool from a hardcoded list of
+names. Every time the tool hub it pointed at changed — a tool renamed,
+removed, or added — the list silently drifted out of sync and calls to a
+stale name failed in production.
 
 The fix: stop hardcoding the list. Discover it from the hub, cache it for a
 short TTL, and constrain the LLM call so it can only select a name that's
