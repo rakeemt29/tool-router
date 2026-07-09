@@ -1,0 +1,28 @@
+{
+  "name": "tool-router",
+  "private": true,
+  "packageManager": "npm@11.0.0",
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "clean": "turbo run clean",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "demo": "turbo run demo",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+  },
+  "devDependencies": {
+    "eslint": "^9.15.0",
+    "prettier": "^3.4.0",
+    "turbo": "^2.6.1",
+    "typescript": "^5.7.0"
+  }
+}

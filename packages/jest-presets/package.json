@@ -1,0 +1,9 @@
+{
+  "name": "@repo/jest-presets",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "cli",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "demo": "tsx src/demo.ts",
+    "lint": "eslint src --max-warnings 0",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@repo/hub-core": "*",
+    "@repo/router-core": "*"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "*",
+    "@repo/jest-presets": "*",
+    "@repo/typescript-config": "*",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.9.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
