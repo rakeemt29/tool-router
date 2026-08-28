@@ -1,5 +1,10 @@
 import { ToolDiscovery } from '../discovery'
-import { selectTool, DiscoveryNotRunError, UnknownToolSelectedError } from '../selectTool'
+import {
+  selectTool,
+  DiscoveryNotRunError,
+  UnknownToolSelectedError,
+  EmptyQueryError,
+} from '../selectTool'
 import type { ChatClient, HubClient, HubTool, ToolSelection } from '../types'
 
 class FakeHubClient implements HubClient {
@@ -61,6 +66,15 @@ describe('selectTool', () => {
     const client = new SpyChatClient({ toolName: 'ghost' })
 
     await expect(selectTool(discovery, client, 'hi')).rejects.toThrow(UnknownToolSelectedError)
+  })
+
+  it('throws EmptyQueryError for a whitespace-only query', async () => {
+    const tools = [{ name: 'a', description: 'A' }]
+    const discovery = new ToolDiscovery(new FakeHubClient(tools), 1000)
+    await discovery.discover()
+    const client = new SpyChatClient({ toolName: 'a' })
+
+    await expect(selectTool(discovery, client, '   ')).rejects.toThrow(EmptyQueryError)
   })
 
   it('uses the updated tool list after the hub changes, never a stale one', async () => {

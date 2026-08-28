@@ -19,9 +19,17 @@ export class UnknownToolSelectedError extends Error {
   }
 }
 
-// Guard 1 enforces discover-before-select ordering. Guard 2 is defense in
-// depth: the forced tool_choice enum passed to the client should already
-// make an out-of-list name impossible, but this catches it anyway if that
+export class EmptyQueryError extends Error {
+  constructor() {
+    super('selectTool() was called with an empty or whitespace-only query.')
+    this.name = 'EmptyQueryError'
+  }
+}
+
+// Guard 1 enforces discover-before-select ordering. Guard 2 rejects a query
+// that carries no signal to route on. Guard 3 is defense in depth: the
+// forced tool_choice enum passed to the client should already make an
+// out-of-list name impossible, but this catches it anyway if that
 // constraint is ever bypassed or the client is misbehaving.
 export async function selectTool(
   discovery: ToolDiscovery,
@@ -31,6 +39,10 @@ export async function selectTool(
   const cached = discovery.getCached()
   if (!cached) {
     throw new DiscoveryNotRunError()
+  }
+
+  if (query.trim().length === 0) {
+    throw new EmptyQueryError()
   }
 
   const toolNames = cached.map((tool) => tool.name)
